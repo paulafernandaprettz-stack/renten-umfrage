@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Umfrage zur Altersvorsorge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="container">
+    <section class="card" id="startPage">
+      <p class="badge">Kurze Umfrage</p>
+      <h1>Reicht die Rente in Deutschland?</h1>
+      <p>
+        Beantworte 4 kurze Fragen und erfahre, wie du deine finanzielle Zukunft besser absichern kannst.
+      </p>
+      <button onclick="startSurvey()">Umfrage starten</button>
+    </section>
+
+    <section class="card hidden" id="surveyPage">
+      <p class="progress" id="progressText">Frage 1 von 4</p>
+      <div class="progress-bar">
+        <div id="progressFill"></div>
+      </div>
+
+      <h2 id="questionText"></h2>
+      <div id="answersBox" class="answers"></div>
+
+      <button onclick="nextQuestion()">Weiter</button>
+    </section>
+
+    <section class="card hidden" id="formPage">
+      <h2>Fast geschafft</h2>
+      <p>
+        Wenn du mehr Informationen oder unverbindliche Vorschläge zur Altersvorsorge erhalten möchtest,
+        trage hier deine Daten ein.
+      </p>
+
+      <form action="https://formsubmit.co/PAULAFERNANDAPRETTZ@GMAIL.DE" method="POST" onsubmit="prepareForm()">
+        <input type="hidden" name="_subject" value="Neue Umfrage-Teilnahme zur Altersvorsorge">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://renten-umfrage.netlify.app/danke.html">
+
+        <input type="hidden" name="Antwort Frage 1" id="answer1">
+        <input type="hidden" name="Antwort Frage 2" id="answer2">
+        <input type="hidden" name="Antwort Frage 3" id="answer3">
+        <input type="hidden" name="Antwort Frage 4" id="answer4">
+        <input type="hidden" name="Datum und Uhrzeit" id="dateTime">
+
+        <input type="text" name="Name" placeholder="Name" required>
+        <input type="email" name="E-Mail" placeholder="E-Mail-Adresse" required>
+        <input type="number" name="Alter" placeholder="Alter" required>
+        <input type="text" name="Beruf" placeholder="Beruf" required>
+        <input type="tel" name="Telefonnummer" placeholder="Telefonnummer optional">
+
+        <p class="privacy">
+          Deine Daten werden vertraulich behandelt, sicher gespeichert und nicht an Dritte weitergegeben.
+          Du erhältst nur Informationen, wenn du dich dafür interessierst.
+        </p>
+
+        <label class="checkbox">
+          <input type="checkbox" required>
+          Ich stimme zu, dass ich per E-Mail oder telefonisch unverbindliche Informationen zum Thema Altersvorsorge erhalten darf.
+        </label>
+
+        <button type="submit">Absenden</button>
+      </form>
+    </section>
+
+    <section class="card qr-card">
+      <h3>QR-Code zur Umfrage</h3>
+      <p>Nach dem Hochladen ersetzt du die URL im QR-Code durch deinen echten Website-Link.</p>
+      <img id="qrCode" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https://renten-umfrage.netlify.app" alt="QR Code">
+      <a class="download" href="https://api.qrserver.com/v1/create-qr-code/?size=600x600&data=https://renten-umfrage.netlify.app" download>
+        QR-Code herunterladen
+      </a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

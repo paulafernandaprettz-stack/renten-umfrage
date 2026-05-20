@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #34206b, #081126 65%);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 780px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 28px;
+  padding: 32px;
+  margin-bottom: 22px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  backdrop-filter: blur(18px);
+  animation: fadeIn 0.4s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(154, 95, 255, 0.25);
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: #d8c8ff;
+}
+
+h1, h2, h3 {
+  margin-top: 10px;
+}
+
+p {
+  color: #d9dcff;
+  line-height: 1.6;
+}
+
+button, .download {
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px;
+  border: none;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #8f5cff, #3f8cff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+button:hover, .download:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.answers {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.answer {
+  padding: 15px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+}
+
+.answer.selected {
+  background: rgba(143, 92, 255, 0.45);
+  border-color: #a98cff;
+}
+
+.progress {
+  font-size: 14px;
+  color: #b9c4ff;
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+#progressFill {
+  height: 100%;
+  width: 25%;
+  background: linear-gradient(135deg, #8f5cff, #3f8cff);
+  transition: 0.3s;
+}
+
+input {
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.1);
+  color: white;
+  font-size: 15px;
+}
+
+input::placeholder {
+  color: #c9c9dc;
+}
+
+.privacy {
+  font-size: 13px;
+}
+
+.checkbox {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  margin-top: 14px;
+  color: #d9dcff;
+}
+
+.checkbox input {
+  width: auto;
+  margin-top: 2px;
+}
+
+.qr-card {
+  text-align: center;
+}
+
+.qr-card img {
+  background: white;
+  padding: 12px;
+  border-radius: 18px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 600px) {
+  .card {
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+}
